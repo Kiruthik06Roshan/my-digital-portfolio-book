@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	.book-page {
+		@apply text-[14px] font-normal leading-[1.5];
+	}
+
+	.book-page p {
+		@apply mb-3 text-gray-600 leading-[1.5] font-normal;
+	}
+
+	.book-page ul {
+		@apply list-none pl-0;
+	}
+
+	.book-page li {
+		@apply relative mb-2 pl-4;
+	}
+
+	.book-page li::before {
+		content: '';
+		display: inline-block;
+		width: 6px;
+		height: 6px;
+		background: #047857;
+		position: absolute;
+		left: 0;
+		top: 0.7em;
+		transform: translateY(-50%);
+	}
+
+	.book-page a,
+	.book-page button,
+	.book-page span {
+		transition: none !important;
+	}
+
+	.book-page a:hover,
+	.book-page button:hover,
+	.book-page span:hover {
+		color: inherit;
+	}
+
+	.book-page .rounded-full,
+	.book-page .rounded,
+	.book-page .rounded-2xl {
+		border-radius: 0 !important;
+	}
+
+	.book-page .shadow,
+	.book-page .shadow-sm,
+	.book-page .shadow-md,
+	.book-page .shadow-lg,
+	.book-page .shadow-xl {
+		box-shadow: none !important;
+	}
+}
