@@ -11,7 +11,7 @@ export default function Page6() {
       </header>
       <main>
         <Section title="5.1 GRAMIBOT — AI-POWERED RURAL UTILITY CHATBOT">
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-gray-800">5.1.1 PROBLEM</h3>
               <p className="text-gray-600 leading-relaxed">
@@ -38,43 +38,7 @@ export default function Page6() {
               </ul>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-gray-800">5.1.4 TECH STACK</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  React
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Tailwind CSS
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Node.js
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Express.js
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  MongoDB Atlas
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  JWT
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Hugging Face
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Google Translate API
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-gray-800">5.1.5 IMPACT</h3>
-              <p className="text-gray-600 leading-relaxed">
-                GramiBot improves accessibility and usability for rural users while delivering practical
-                real-world impact through AI-driven service access and awareness.
-              </p>
-            </div>
+            {/* Tech stack moved to continuation page (Page6b) */}
           </div>
         </Section>
       </main>

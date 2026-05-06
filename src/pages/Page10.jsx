@@ -7,10 +7,10 @@ export default function Page10() {
   return (
     <Layout id="contact">
       <header>
-        <PageTitle title="9. CONTACT" />
+        <PageTitle title="10. CONTACT" />
       </header>
       <main>
-        <Section title="9.1 CLOSING STATEMENT &amp; CONTACT DETAILS">
+        <Section title="10.1 CLOSING STATEMENT &amp; CONTACT DETAILS">
           <div className="space-y-4">
             <div className="space-y-2">
               <p className="text-gray-600 leading-relaxed">
@@ -20,7 +20,7 @@ export default function Page10() {
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-lg font-semibold text-gray-800">9.1.1 CONTACT INFO</h2>
+              <h2 className="text-lg font-semibold text-gray-800">10.1.1 CONTACT INFO</h2>
               <ul className="list-disc pl-5 text-gray-600 space-y-2">
                 <li>
                   Email: <a href="mailto:kiruthikroshant.cse2024@citchennai.net">kiruthikroshant.cse2024@citchennai.net</a>

@@ -46,34 +46,7 @@ export default function Page7() {
               </ul>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-gray-800">6.1.5 TECH STACK</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Python
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  NLP
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  Deep Learning
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  BiLSTM
-                </span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm">
-                  BiGRU
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-gray-800">6.1.6 IMPACT</h3>
-              <p className="text-gray-600 leading-relaxed">
-                The model improves typing efficiency and contributes to NLP research for low-resource
-                languages through practical bilingual prediction.
-              </p>
-            </div>
+            {/* Tech stack and impact moved to continuation page (Page7b) */}
           </div>
         </Section>
       </main>

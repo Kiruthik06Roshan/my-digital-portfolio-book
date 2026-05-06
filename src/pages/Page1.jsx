@@ -5,8 +5,8 @@ export default function Page1() {
   return (
     <Layout id="cover">
       <div className="flex h-full flex-col gap-6">
-        <div className="w-full border border-emerald-700 bg-emerald-700 px-4 py-2 text-white">
-          <h1 className="text-sm font-semibold tracking-[0.22em] uppercase">Cover</h1>
+        <div className="w-full border border-emerald-700 bg-emerald-700 px-4 py-2 text-white" style={{transition: 'none', cursor: 'default', pointerEvents: 'none'}}>
+          <h1 className="text-sm font-semibold tracking-[0.22em] uppercase" style={{color: 'white', pointerEvents: 'auto'}}>Cover</h1>
         </div>
 
         <div className="grid flex-1 grid-cols-2 gap-8 items-start">
@@ -22,7 +22,7 @@ export default function Page1() {
 
           <div className="flex items-start justify-center pt-4">
             <img
-              src="/profile.jpg"
+              src="/profile.jpeg"
               alt="Profile"
               className="h-[320px] w-[240px] object-cover border border-gray-300"
             />

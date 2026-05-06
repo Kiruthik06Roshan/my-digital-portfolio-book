@@ -11,7 +11,7 @@ export default function Page4() {
       </header>
       <main>
         <Section title="3.1 WEB DEVELOPER INTERN — CLUTCHX">
-          <div className="space-y-4">
+          <div className="space-y-3">
             <p className="text-gray-600 leading-relaxed">
                 Worked as a Web Developer Intern, contributing to frontend development and improving UI
                 quality across key product screens. The role focused on making the interface cleaner,
@@ -28,7 +28,7 @@ export default function Page4() {
               </ul>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 pb-6">
               <h3 className="text-lg font-semibold text-gray-800">3.1.2 LEARNING &amp; IMPACT</h3>
               <p className="text-gray-600 leading-relaxed">
                 The internship provided real-world development experience through teamwork, collaboration,

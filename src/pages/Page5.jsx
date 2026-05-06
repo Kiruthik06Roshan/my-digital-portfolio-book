@@ -11,7 +11,7 @@ export default function Page5() {
       </header>
       <main>
         <Section title="4.1 KUMBHYATRA — SMART MOBILITY &amp; DRONE MANAGEMENT SYSTEM">
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-gray-800">4.1.1 PROBLEM</h3>
               <p className="text-gray-600 leading-relaxed">
@@ -62,7 +62,7 @@ export default function Page5() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 pb-6">
               <h3 className="text-lg font-semibold text-gray-800">4.1.5 IMPACT</h3>
               <p className="text-gray-600 leading-relaxed">
                 The system improved safety, reduced confusion, and supported scalable handling for large

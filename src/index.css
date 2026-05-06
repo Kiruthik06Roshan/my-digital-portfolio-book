@@ -1,14 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+	html,
+	body {
+		font-family: 'Inter', sans-serif;
+		margin: 0;
+	}
+
+	.rulebook-shell {
+		background-color: #d9d9d9;
+		background-image:
+			radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+			linear-gradient(#e0e0e0 1px, transparent 1px),
+			linear-gradient(90deg, #e0e0e0 1px, transparent 1px);
+		background-size: 3px 3px, 40px 40px, 40px 40px;
+	}
+
+	.rulebook-frame {
+		position: relative;
+	}
+
+	.rulebook-frame::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 14px;
+		z-index: 0;
+		height: calc(100% - 28px);
+		width: 16px;
+		transform: translateX(-50%);
+		background: linear-gradient(90deg, rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.12) 50%, rgba(0, 0, 0, 0.03));
+		opacity: 0.2;
+		pointer-events: none;
+	}
+
+	.rulebook-frame::after {
+		content: '';
+		position: absolute;
+		inset: 14px 0;
+		z-index: 0;
+		pointer-events: none;
+		background:
+			repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 5px) left center / 6px 100% no-repeat,
+			repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 5px) right center / 6px 100% no-repeat;
+		opacity: 0.16;
+	}
+
+	.rulebook-flipbook {
+		position: relative;
+		z-index: 1;
+		transform: translateZ(0);
+		will-change: transform;
+		perspective: 1800px;
+	}
+
 	.book-page {
 		@apply text-[14px] font-normal leading-[1.5];
+		position: relative;
+		background-color: #ffffff;
+		background-image: radial-gradient(rgba(0, 0, 0, 0.02) 0.45px, transparent 0.55px);
+		background-size: 4px 4px;
+		border: 1px solid #ddd;
+		box-shadow: inset 0 0 0 1px #f4f4f4;
+		contain: layout paint style;
+		backface-visibility: hidden;
+		transform: translateZ(0);
+	}
+
+	.book-page::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 8px;
+		background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0));
+		opacity: 0.14;
+		pointer-events: none;
+	}
+
+	.book-page::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		width: 8px;
+		background: linear-gradient(270deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0));
+		opacity: 0.14;
+		pointer-events: none;
 	}
 
 	.book-page p {
-		@apply mb-3 text-gray-600 leading-[1.5] font-normal;
+		@apply mb-2 text-gray-700 leading-[1.5] font-normal;
+		pointer-events: none;
+		transition: none !important;
+	}
+
+	.book-page p:hover {
+		color: inherit !important;
+		background-color: transparent !important;
+	}
+
+	.book-page h1,
+	.book-page h2,
+	.book-page h3,
+	.book-page h4,
+	.book-page h5,
+	.book-page h6 {
+		@apply text-gray-800;
+		pointer-events: none;
+		transition: none !important;
+	}
+
+	.book-page h1:hover,
+	.book-page h2:hover,
+	.book-page h3:hover,
+	.book-page h4:hover,
+	.book-page h5:hover,
+	.book-page h6:hover {
+		color: inherit !important;
+		background-color: transparent !important;
+		border-color: inherit !important;
 	}
 
 	.book-page ul {
@@ -16,36 +133,121 @@
 	}
 
 	.book-page li {
-		@apply relative mb-2 pl-4;
+		@apply relative mb-2 pl-4 text-gray-700;
 	}
 
 	.book-page li::before {
 		content: '';
-		display: inline-block;
 		width: 6px;
 		height: 6px;
-		background: #047857;
+		background: #7EAE8D;
 		position: absolute;
 		left: 0;
-		top: 0.7em;
-		transform: translateY(-50%);
+		top: 0.55em;
+		display: inline-block;
+		transform: none;
 	}
 
 	.book-page a,
 	.book-page button,
-	.book-page span {
+	.book-page span,
+	.book-page div {
 		transition: none !important;
+		animation: none !important;
+		cursor: default !important;
 	}
 
 	.book-page a:hover,
 	.book-page button:hover,
-	.book-page span:hover {
-		color: inherit;
+	.book-page span:hover,
+	.book-page div:hover {
+		color: unset !important;
+		background-color: transparent !important;
+		border-color: transparent !important;
+		opacity: 1 !important;
+	}
+
+	.book-page a:active,
+	.book-page button:active,
+	.book-page a:focus,
+	.book-page button:focus {
+		color: inherit !important;
+		background-color: inherit !important;
+		border-color: inherit !important;
+		outline: none !important;
+	}
+
+	/* Disable pointer events on all text content to prevent hover entirely */
+	.book-page p,
+	.book-page span,
+	.book-page h1,
+	.book-page h2,
+	.book-page h3,
+	.book-page h4,
+	.book-page h5,
+	.book-page h6 {
+		pointer-events: none !important;
+	}
+
+	/* Prevent hover on green header bars */
+	.book-page header,
+	.book-page section > div[class*="bg-"],
+	.book-page div[style*="bg-[#7EAE8D]"],
+	.book-page div[style*="backgroundColor"],
+	.book-page [style*="bg-emerald"],
+	.book-page [class*="bg-emerald"],
+	.book-page [class*="bg-[#7EAE8D]"] {
+		transition: none !important;
+	}
+
+	.book-page div[style*="background-color: rgb(126, 174, 141)"],
+	.book-page div[style*="#7EAE8D"],
+	.book-page [class*="bg-[#7EAE8D]"],
+	.book-page [style*="7EAE8D"] {
+		background-color: #7EAE8D !important;
+		color: white !important;
+		border-color: #7EAE8D !important;
+	}
+
+	.book-page div[style*="background-color: rgb(126, 174, 141)"]:hover,
+	.book-page div[style*="#7EAE8D"]:hover,
+	.book-page [class*="bg-[#7EAE8D]"]:hover,
+	.book-page [style*="7EAE8D"]:hover {
+		background-color: #7EAE8D !important;
+		color: white !important;
+		border-color: #7EAE8D !important;
+	}
+
+	.book-page div[style*="background-color: rgb(126, 174, 141)"] *,
+	.book-page div[style*="#7EAE8D"] * {
+		color: white !important;
+	}
+
+	.book-page div[style*="background-color: rgb(126, 174, 141)"]:hover *,
+	.book-page div[style*="#7EAE8D"]:hover * {
+		color: white !important;
+		background-color: transparent !important;
+	}
+
+	/* Prevent Tailwind emerald hover effects */
+	.book-page .bg-emerald-700:hover {
+		background-color: #7EAE8D !important;
+		color: white !important;
+	}
+
+	.book-page .bg-emerald-700:hover h1,
+	.book-page .bg-emerald-700:hover h2,
+	.book-page .bg-emerald-700:hover h3,
+	.book-page .bg-emerald-700:hover p {
+		color: white !important;
 	}
 
 	.book-page .rounded-full,
 	.book-page .rounded,
-	.book-page .rounded-2xl {
+	.book-page .rounded-2xl,
+	.book-page .rounded-lg,
+	.book-page .rounded-md,
+	.book-page .rounded-sm {
 		border-radius: 0 !important;
 	}
 
@@ -53,7 +255,27 @@
 	.book-page .shadow-sm,
 	.book-page .shadow-md,
 	.book-page .shadow-lg,
-	.book-page .shadow-xl {
+	.book-page .shadow-xl,
+	.book-page .shadow-2xl {
 		box-shadow: none !important;
+	}
+
+	.book-page * {
+		text-decoration-thickness: from-font;
+		backface-visibility: hidden;
+		transform: translateZ(0);
+	}
+
+	/* Force green header colors to remain stable */
+	.bg-emerald-700,
+	[class*="bg-[#7EAE8D]"] {
+		background-color: #7EAE8D !important;
+		color: white !important;
+	}
+
+	.bg-emerald-700:hover,
+	[class*="bg-[#7EAE8D]"]:hover {
+		background-color: #7EAE8D !important;
+		color: white !important;
 	}
 }
